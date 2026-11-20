@@ -1,0 +1,512 @@
+{
+  "source": "coffee_drinks.csv",
+  "labels": [
+    "high sweetness, high body, high milk",
+    "high milk, high sweetness, low strength",
+    "low sweetness, low milk, high strength",
+    "low sweetness, low body, low milk"
+  ],
+  "centers": [
+    [
+      0.75,
+      0.49,
+      0.12,
+      0.4,
+      0.5,
+      0.7,
+      0.8,
+      0.6225
+    ],
+    [
+      0.31250000000000006,
+      0.77,
+      0.39999999999999997,
+      0.28125,
+      0.25,
+      0.8125,
+      0.53125,
+      0.44375
+    ],
+    [
+      0.90625,
+      0.012500000000000011,
+      0.05,
+      0.625,
+      0.65625,
+      0.06250000000000006,
+      0.75,
+      0.53515625
+    ],
+    [
+      0.5416666666666666,
+      0.08333333333333331,
+      0.033333333333333326,
+      0.4166666666666667,
+      0.375,
+      0.125,
+      0.33333333333333337,
+      0.659375
+    ]
+  ],
+  "drinks": [
+    {
+      "name": "Espresso",
+      "category": "espresso",
+      "temperature": "hot",
+      "flavor_notes": "intense, caramelised, lingering finish",
+      "cluster": 2,
+      "raw": [
+        5.0,
+        0.0,
+        0.0,
+        4.0,
+        4.0,
+        1.0,
+        4.0,
+        63.0
+      ]
+    },
+    {
+      "name": "Doppio",
+      "category": "espresso",
+      "temperature": "hot",
+      "flavor_notes": "intense, heavy, bittersweet",
+      "cluster": 2,
+      "raw": [
+        5.0,
+        0.0,
+        0.0,
+        4.0,
+        4.0,
+        1.0,
+        4.0,
+        126.0
+      ]
+    },
+    {
+      "name": "Ristretto",
+      "category": "espresso",
+      "temperature": "hot",
+      "flavor_notes": "concentrated, sweeter and less bitter than espresso",
+      "cluster": 2,
+      "raw": [
+        5.0,
+        0.0,
+        0.0,
+        3.0,
+        3.0,
+        2.0,
+        4.0,
+        55.0
+      ]
+    },
+    {
+      "name": "Lungo",
+      "category": "espresso",
+      "temperature": "hot",
+      "flavor_notes": "longer, sharper, more bitter edge",
+      "cluster": 2,
+      "raw": [
+        4.0,
+        0.0,
+        0.0,
+        5.0,
+        3.0,
+        1.0,
+        3.0,
+        80.0
+      ]
+    },
+    {
+      "name": "Americano",
+      "category": "black",
+      "temperature": "hot",
+      "flavor_notes": "smooth, mellow, roasty",
+      "cluster": 3,
+      "raw": [
+        3.0,
+        0.0,
+        0.0,
+        3.0,
+        3.0,
+        1.0,
+        2.0,
+        77.0
+      ]
+    },
+    {
+      "name": "Long Black",
+      "category": "black",
+      "temperature": "hot",
+      "flavor_notes": "bold, crema preserved, stronger than americano",
+      "cluster": 2,
+      "raw": [
+        4.0,
+        0.0,
+        0.0,
+        4.0,
+        4.0,
+        1.0,
+        3.0,
+        126.0
+      ]
+    },
+    {
+      "name": "Drip Coffee",
+      "category": "black",
+      "temperature": "hot",
+      "flavor_notes": "classic, balanced, easy drinking",
+      "cluster": 3,
+      "raw": [
+        3.0,
+        0.0,
+        0.0,
+        3.0,
+        3.0,
+        1.0,
+        2.0,
+        95.0
+      ]
+    },
+    {
+      "name": "Pour Over",
+      "category": "black",
+      "temperature": "hot",
+      "flavor_notes": "clean, bright, fruity or floral notes",
+      "cluster": 3,
+      "raw": [
+        3.0,
+        0.0,
+        0.0,
+        4.0,
+        2.0,
+        2.0,
+        2.0,
+        90.0
+      ]
+    },
+    {
+      "name": "French Press",
+      "category": "black",
+      "temperature": "hot",
+      "flavor_notes": "full-bodied, rich, heavy mouthfeel",
+      "cluster": 2,
+      "raw": [
+        4.0,
+        0.0,
+        0.0,
+        2.0,
+        3.0,
+        1.0,
+        5.0,
+        107.0
+      ]
+    },
+    {
+      "name": "Cold Brew",
+      "category": "black",
+      "temperature": "iced",
+      "flavor_notes": "smooth, low acidity, chocolatey",
+      "cluster": 3,
+      "raw": [
+        4.0,
+        0.0,
+        0.0,
+        1.0,
+        2.0,
+        2.0,
+        3.0,
+        150.0
+      ]
+    },
+    {
+      "name": "Iced Americano",
+      "category": "black",
+      "temperature": "iced",
+      "flavor_notes": "refreshing, crisp, roasty",
+      "cluster": 3,
+      "raw": [
+        3.0,
+        0.0,
+        0.0,
+        3.0,
+        3.0,
+        1.0,
+        2.0,
+        126.0
+      ]
+    },
+    {
+      "name": "Turkish Coffee",
+      "category": "black",
+      "temperature": "hot",
+      "flavor_notes": "thick, intense, unfiltered grounds",
+      "cluster": 2,
+      "raw": [
+        5.0,
+        0.0,
+        0.0,
+        2.0,
+        4.0,
+        2.0,
+        5.0,
+        65.0
+      ]
+    },
+    {
+      "name": "Macchiato",
+      "category": "espresso",
+      "temperature": "hot",
+      "flavor_notes": "espresso with a touch of foam, still bold",
+      "cluster": 2,
+      "raw": [
+        5.0,
+        10.0,
+        2.0,
+        4.0,
+        4.0,
+        1.0,
+        4.0,
+        63.0
+      ]
+    },
+    {
+      "name": "Cortado",
+      "category": "espresso",
+      "temperature": "hot",
+      "flavor_notes": "balanced, espresso softened by warm milk",
+      "cluster": 0,
+      "raw": [
+        4.0,
+        50.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        4.0,
+        126.0
+      ]
+    },
+    {
+      "name": "Piccolo Latte",
+      "category": "espresso",
+      "temperature": "hot",
+      "flavor_notes": "small, concentrated, creamy",
+      "cluster": 0,
+      "raw": [
+        4.0,
+        60.0,
+        1.0,
+        3.0,
+        2.0,
+        3.0,
+        4.0,
+        63.0
+      ]
+    },
+    {
+      "name": "Flat White",
+      "category": "milk",
+      "temperature": "hot",
+      "flavor_notes": "velvety microfoam, coffee-forward",
+      "cluster": 0,
+      "raw": [
+        4.0,
+        70.0,
+        1.0,
+        3.0,
+        3.0,
+        3.0,
+        4.0,
+        126.0
+      ]
+    },
+    {
+      "name": "Cappuccino",
+      "category": "milk",
+      "temperature": "hot",
+      "flavor_notes": "equal thirds espresso, milk, thick foam",
+      "cluster": 1,
+      "raw": [
+        3.0,
+        66.0,
+        5.0,
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        63.0
+      ]
+    },
+    {
+      "name": "Cafe au Lait",
+      "category": "milk",
+      "temperature": "hot",
+      "flavor_notes": "drip coffee with steamed milk, mellow",
+      "cluster": 3,
+      "raw": [
+        3.0,
+        50.0,
+        1.0,
+        2.0,
+        2.0,
+        2.0,
+        3.0,
+        95.0
+      ]
+    },
+    {
+      "name": "Latte",
+      "category": "milk",
+      "temperature": "hot",
+      "flavor_notes": "creamy, milky, mild coffee flavour",
+      "cluster": 1,
+      "raw": [
+        2.0,
+        85.0,
+        2.0,
+        2.0,
+        2.0,
+        3.0,
+        3.0,
+        63.0
+      ]
+    },
+    {
+      "name": "Iced Latte",
+      "category": "milk",
+      "temperature": "iced",
+      "flavor_notes": "refreshing, milky, mild",
+      "cluster": 1,
+      "raw": [
+        2.0,
+        85.0,
+        1.0,
+        2.0,
+        2.0,
+        3.0,
+        3.0,
+        63.0
+      ]
+    },
+    {
+      "name": "Vanilla Latte",
+      "category": "flavoured",
+      "temperature": "hot",
+      "flavor_notes": "sweet vanilla, creamy, dessert-like",
+      "cluster": 1,
+      "raw": [
+        2.0,
+        85.0,
+        2.0,
+        2.0,
+        1.0,
+        5.0,
+        3.0,
+        63.0
+      ]
+    },
+    {
+      "name": "Caramel Macchiato",
+      "category": "flavoured",
+      "temperature": "hot",
+      "flavor_notes": "layered, sweet caramel, vanilla",
+      "cluster": 1,
+      "raw": [
+        2.0,
+        80.0,
+        2.0,
+        2.0,
+        2.0,
+        5.0,
+        3.0,
+        63.0
+      ]
+    },
+    {
+      "name": "Caffe Mocha",
+      "category": "flavoured",
+      "temperature": "hot",
+      "flavor_notes": "chocolate and espresso, rich, sweet",
+      "cluster": 1,
+      "raw": [
+        2.0,
+        70.0,
+        2.0,
+        2.0,
+        2.0,
+        5.0,
+        3.0,
+        95.0
+      ]
+    },
+    {
+      "name": "Iced Mocha",
+      "category": "flavoured",
+      "temperature": "iced",
+      "flavor_notes": "chocolatey, sweet, refreshing",
+      "cluster": 1,
+      "raw": [
+        2.0,
+        75.0,
+        1.0,
+        2.0,
+        2.0,
+        5.0,
+        3.0,
+        95.0
+      ]
+    },
+    {
+      "name": "Spanish Latte",
+      "category": "flavoured",
+      "temperature": "hot",
+      "flavor_notes": "condensed milk, very sweet, silky",
+      "cluster": 1,
+      "raw": [
+        3.0,
+        70.0,
+        1.0,
+        2.0,
+        2.0,
+        5.0,
+        4.0,
+        63.0
+      ]
+    },
+    {
+      "name": "Vietnamese Iced Coffee",
+      "category": "flavoured",
+      "temperature": "iced",
+      "flavor_notes": "strong robusta, sweetened condensed milk",
+      "cluster": 0,
+      "raw": [
+        5.0,
+        25.0,
+        0.0,
+        1.0,
+        4.0,
+        5.0,
+        5.0,
+        120.0
+      ]
+    },
+    {
+      "name": "Affogato",
+      "category": "dessert",
+      "temperature": "hot-cold",
+      "flavor_notes": "espresso poured over vanilla ice cream",
+      "cluster": 0,
+      "raw": [
+        3.0,
+        40.0,
+        0.0,
+        3.0,
+        3.0,
+        5.0,
+        4.0,
+        63.0
+      ]
+    }
+  ]
+}
