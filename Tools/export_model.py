@@ -1,8 +1,5 @@
 """Train the recommender in Python and export it for the Android app.
 
-usage:  python export_model.py path/to/coffee_drinks.csv [out.json]
-Default output: ../android/app/src/main/assets/model.json
-
 Same steps as the notebook: fixed-bound 0-1 scaling -> K-means (k=4, random_state=42).
 The app ships the result (drinks + cluster labels + cluster centres) and does the
 scaling, ranking and per-user taste profile on the phone."""

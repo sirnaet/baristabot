@@ -132,7 +132,7 @@ private val PICK = Regex("""\b(?:i'll have|i will have|i'll take|i will take|i'l
 private val FAVOURITE_Q = Regex("""\bfavou?rites?\b|\bmost (?:often|picked|ordered)\b|what do i (?:usually|normally|always) (?:have|get|order|pick)|\bmy picks\b""")
 private val LAST_Q = Regex("""\blast time\b|\blast drink\b|\bmy last (?:one|pick|order)\b|what did i (?:pick|choose)\b""")
 
-private val DISCOVER_Q = Regex("""\bsomething new\b|\bsurprise me\b|\bnew drinks?\b|\btry something new\b|\boutside (?:of )?my (?:usual|history|taste|comfort zone)\b|\bbeyond my (?:usual|history|taste)\b|\bexplore\b|\badventurous\b|\bhaven't tried\b|\bsomething i haven't\b|\bmix it up\b|\bnot (?:something )?i(?:'ve| have) had\b""")
+private val DISCOVER_Q = Regex("""\bsomething new\b|\bsurprise me\b|\bnew drinks?\b|\btry something new\b|\boutside (?:of )?my (?:usual|history|taste|comfort zone)\b|\bbeyond my (?:usual|history|taste)\b|\bexplore\b|\badventurous\b|\bhaven't tried\b|\bsomething i haven't\b|\bmix it up\b|\bnot (?:something )?i(?:'ve| have) had\b|\bnever (?:tried|had|tasted)\b|\bnew to me\b|\bout of my (?:usual|comfort zone)\b|\bbranch(?:ing)? out\b|\bstep(?:ping)? outside\b|\b(?:different|other) (?:from|than) my (?:usual|history|taste|picks)\b|\b(?:switch|change|shake) (?:it|things) up\b|\bbored (?:of|with) my usual\b""")
 private val FAMILIAR_Q = Regex("""\b(?:based on|from|using) (?:my )?(?:history|taste|past picks|picks|what i(?:'ve| have) (?:had|picked))\b|\bmore like my (?:taste|usual|history|picks)\b|\blike my usual\b|\bwhat i usually like\b""")
 
 private val MENU_Q = Regex("""\bmenu\b|what do you (?:have|serve|sell)|what drinks|list (?:all )?(?:the )?drinks""")

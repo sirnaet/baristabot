@@ -143,7 +143,8 @@ class AppDb(context: Context) : SQLiteOpenHelper(context, "coffee.db", null, 2) 
                 .put("name", s.name).put("match", s.match).put("notes", s.flavorNotes)
                 .put("cat", s.category).put("temp", s.temperature)
                 .put("s", s.strength.toDouble()).put("m", s.milk.toDouble())
-                .put("sw", s.sweetness.toDouble()).put("c", s.caffeine.toDouble()))
+                .put("sw", s.sweetness.toDouble()).put("c", s.caffeine.toDouble())
+                .put("tag", s.tag))
         }
         return arr.toString()
     }
@@ -158,7 +159,8 @@ class AppDb(context: Context) : SQLiteOpenHelper(context, "coffee.db", null, 2) 
                     o.getString("name"), o.getDouble("match"), o.optString("notes", ""),
                     o.optString("cat", ""), o.optString("temp", ""),
                     o.optDouble("s", 0.0).toFloat(), o.optDouble("m", 0.0).toFloat(),
-                    o.optDouble("sw", 0.0).toFloat(), o.optDouble("c", 0.0).toFloat()
+                    o.optDouble("sw", 0.0).toFloat(), o.optDouble("c", 0.0).toFloat(),
+                    o.optString("tag", "")
                 )
             }
         } catch (e: Exception) {

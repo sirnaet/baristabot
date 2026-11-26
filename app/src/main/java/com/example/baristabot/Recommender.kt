@@ -15,6 +15,8 @@ private val BOUNDS = listOf(1.0 to 5.0, 0.0 to 100.0, 0.0 to 5.0, 1.0 to 5.0,
     1.0 to 5.0, 1.0 to 5.0, 1.0 to 5.0, 0.0 to 160.0)
 private const val MILK = 1
 private const val CAFFEINE = 7
+/** A candidate closer than this (RMS distance on the 0-1 scale) to a drink the user disliked is not suggested as "new". */
+private const val DISLIKE_RADIUS = 0.19
 
 private fun scale(feature: Int, v: Double): Double {
     val (lo, hi) = BOUNDS[feature]
@@ -85,7 +87,13 @@ class Recommender(modelJson: String) {
         val tried = history.mapNotNull { findDrink(it.drinkName) }.toSet() + idx(exclude)
         val target = profile ?: DoubleArray(FEATURES.size) { f -> drinks.sumOf { it.scaled[f] } / drinks.size }
         val home = if (profile != null) nearestCluster(profile) else -1
-        val ranked = rank(target, FEATURES.indices.toList(), null, drinks.size, mask(filters), tried)
+        val all = rank(target, FEATURES.indices.toList(), null, drinks.size, mask(filters), tried)
+        // Don't offer a "new" drink that is basically a drink the user already disliked (rating <= 2).
+        val disliked = history.filter { (it.rating ?: 3) <= 2 }.mapNotNull { findDrink(it.drinkName) }.distinct()
+        val ranked = all.filter { r ->
+            val i = findDrink(r.name)!!
+            disliked.none { gap(it, i) < DISLIKE_RADIUS }
+        }.ifEmpty { all }
         val picked = mutableListOf<Rec>()
         val usedGroups = mutableSetOf<Int>()
         for (r in ranked) {                       // one drink per other group first
@@ -115,6 +123,10 @@ class Recommender(modelJson: String) {
     fun findDrink(name: String): Int? = index[name.trim().lowercase()]
     fun describe(name: String): Drink = drinks[findDrink(name)!!]
     fun groupOf(d: Drink): String = labels[d.cluster]
+
+    /** RMS distance between two menu drinks on the 0-1 scale. */
+    private fun gap(a: Int, b: Int): Double =
+        sqrt(FEATURES.indices.sumOf { f -> val d = drinks[a].scaled[f] - drinks[b].scaled[f]; d * d } / FEATURES.size)
 
     private fun mask(f: Filters) = BooleanArray(drinks.size) { i ->
         val d = drinks[i]
